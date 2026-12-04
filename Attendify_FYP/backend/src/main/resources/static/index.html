@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Attendify records verified student attendance using classroom geofencing and biometric identity checks for students, lecturers and administrators." />
+  <title>Attendify — Geofence and biometric attendance</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body>
+<div class="auth-page">
+  <aside class="auth-aside">
+    <div class="auth-brand">
+      <span class="logo" aria-hidden="true">🎓</span>
+      Attendify
+    </div>
+    <h2>Attendance that proves presence, not just a click.</h2>
+    <p class="lead">
+      Students check in from their own device. The system confirms they are inside the room's
+      geofence, confirms the face or fingerprint on the device, and stores the record on the server.
+    </p>
+
+    <ul class="feature-list">
+      <li>
+        <span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+        <div><strong>Geofence verification</strong>
+        <span class="d">The check-in is rejected unless you are within the classroom radius.</span></div>
+      </li>
+      <li>
+        <span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.2"/><path d="M4 8.6V5.4A1.4 1.4 0 0 1 5.4 4h3.2"/><path d="M15.4 4h3.2A1.4 1.4 0 0 1 20 5.4v3.2"/><path d="M20 15.4v3.2a1.4 1.4 0 0 1-1.4 1.4h-3.2"/><path d="M8.6 20H5.4A1.4 1.4 0 0 1 4 18.6v-3.2"/><path d="M9.6 10.2v.6M14.4 10.2v.6"/><path d="M9.4 14.2a3.4 3.4 0 0 0 5.2 0"/></svg></span>
+        <div><strong>Biometric verification</strong>
+        <span class="d">Face ID or fingerprint must match the registered template.</span></div>
+      </li>
+      <li>
+        <span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-6M10 20V8M16 20v-9M22 20H2"/></svg></span>
+        <div><strong>Server-side records</strong>
+        <span class="d">Duplicate and out-of-range attempts are blocked by the backend, not the page.</span></div>
+      </li>
+      <li>
+        <span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.2" cy="8" r="3.4"/><path d="M3 20c0-3.4 2.8-5.2 6.2-5.2S15.4 16.6 15.4 20"/><path d="M16.2 5.6a3.2 3.2 0 0 1 0 6"/><path d="M17.6 14.5c2 .6 3.4 2.3 3.4 5.5"/></svg></span>
+        <div><strong>Three roles</strong>
+        <span class="d">Students check in, lecturers watch live registers, administrators manage accounts and rooms.</span></div>
+      </li>
+    </ul>
+
+    <div class="auth-side-foot">
+      DPT3054N Final Year Project · School of Engineering, Computing and Built Environment
+    </div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-tabs" role="tablist" aria-label="Account access">
+        <button type="button" id="tab-signin" role="tab" aria-selected="true"
+                aria-controls="panel-signin">Sign in</button>
+        <button type="button" id="tab-signup" role="tab" aria-selected="false"
+                aria-controls="panel-signup">Create account</button>
+      </div>
+
+      <!-- ============ Sign in ============ -->
+      <section id="panel-signin" role="tabpanel" aria-labelledby="tab-signin">
+        <h1>Sign in</h1>
+        <p class="auth-sub">Use the account ID issued by the department.</p>
+
+        <form id="login-form" novalidate>
+          <div class="note note-error" id="login-error" hidden></div>
+
+          <div class="field">
+            <label for="login-id">Account ID <span class="req">*</span></label>
+            <input class="input" id="login-id" name="studentId" autocomplete="username"
+                   placeholder="STU001" required />
+            <p class="field-error" id="login-id-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password <span class="req">*</span></label>
+            <input class="input" id="login-password" name="password" type="password"
+                   autocomplete="current-password" placeholder="••••" required />
+            <p class="field-error" id="login-password-error"></p>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="login-submit" type="submit">Sign in</button>
+        </form>
+
+        <div class="note note-info" style="margin-top:18px;">
+          <div>
+            <strong>Demo accounts</strong>
+            Students, lecturers and the administrator sign in with the same password.
+            <div class="demo-chips">
+              <button type="button" data-fill="STU001">Student · STU001</button>
+              <button type="button" data-fill="LEC001">Lecturer · LEC001</button>
+              <button type="button" data-fill="ADM001">Admin · ADM001</button>
+            </div>
+            <p class="hint" style="margin-top:8px;">Password for all demo accounts: <strong>1234</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Create account ============ -->
+      <section id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" hidden>
+        <form id="signup-form" novalidate>
+          <h1>Create account</h1>
+          <p class="auth-sub">Register with your institutional ID. An administrator approves every
+            new account before its first sign-in.</p>
+
+          <div class="note note-error" id="signup-error" hidden></div>
+
+          <div class="field">
+            <label>I am registering as <span class="req">*</span></label>
+            <div class="seg" role="group" aria-label="Account role">
+              <button type="button" data-role-btn="STUDENT" aria-pressed="true">Student</button>
+              <button type="button" data-role-btn="LECTURER" aria-pressed="false">Lecturer</button>
+            </div>
+            <p class="hint">Administrator accounts cannot be self-registered.</p>
+          </div>
+
+          <div class="field">
+            <label for="su-name">Full name <span class="req">*</span></label>
+            <input class="input" id="su-name" autocomplete="name" placeholder="As printed on your student card" required />
+            <p class="field-error" id="err-su-name"></p>
+          </div>
+
+          <div class="field">
+            <label for="su-email">Email address <span class="req">*</span></label>
+            <input class="input" id="su-email" type="email" autocomplete="email"
+                   placeholder="name@student.kdu.edu.my" required />
+            <p class="field-error" id="err-su-email"></p>
+          </div>
+
+          <div class="field">
+            <label for="su-id"><span id="su-id-label">Student ID</span> <span class="req">*</span></label>
+            <input class="input" id="su-id" autocapitalize="characters" placeholder="S20230145" required />
+            <p class="field-error" id="err-su-id"></p>
+          </div>
+
+          <div id="fields-student">
+            <div class="field">
+              <label for="su-programme">Programme</label>
+              <select class="select" id="su-programme">
+                <option value="">Select your programme…</option>
+                <option>BSc (Hons) Computer Science</option>
+                <option>BSc (Hons) Software Engineering</option>
+                <option>Diploma in Information Technology</option>
+                <option>Diploma in Business Management</option>
+              </select>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="su-year">Year of study</label>
+                <select class="select" id="su-year">
+                  <option value="">Select…</option>
+                  <option>1</option><option>2</option><option>3</option><option>4</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="su-intake">Intake</label>
+                <input class="input" id="su-intake" placeholder="Jan 2024" />
+              </div>
+            </div>
+          </div>
+
+          <div id="fields-lecturer" hidden>
+            <div class="field">
+              <label for="su-department">Department</label>
+              <input class="input" id="su-department" placeholder="School of Computing" />
+            </div>
+            <div class="field">
+              <label for="su-office">Office</label>
+              <input class="input" id="su-office" placeholder="KDU-3.09" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="su-phone">Phone number <span class="hint">(optional)</span></label>
+            <input class="input" id="su-phone" autocomplete="tel" placeholder="+60 12-345 6789" />
+          </div>
+
+          <div class="field">
+            <label for="su-password">Password <span class="req">*</span></label>
+            <input class="input" id="su-password" type="password" autocomplete="new-password" required />
+            <p class="hint" id="pw-strength">At least 8 characters, with a letter and a number.</p>
+            <p class="field-error" id="err-su-password"></p>
+          </div>
+
+          <div class="field">
+            <label for="su-confirm">Confirm password <span class="req">*</span></label>
+            <input class="input" id="su-confirm" type="password" autocomplete="new-password" required />
+            <p class="field-error" id="err-su-confirm"></p>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="signup-submit" type="submit">Create account</button>
+        </form>
+
+        <div id="signup-success" class="success-panel" hidden>
+          <div class="success-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor"
+                 stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+          </div>
+          <h2>Account created</h2>
+          <p class="hint" style="text-align:center; margin-bottom:18px;">
+            Your registration is now pending administrator approval. Once an admin verifies your
+            details you can sign in.
+          </p>
+          <dl class="success-meta" id="success-summary"></dl>
+          <button class="btn btn-ghost btn-block" type="button" id="success-back">Back to sign in</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/login.js"></script>
+</body>
+</html>

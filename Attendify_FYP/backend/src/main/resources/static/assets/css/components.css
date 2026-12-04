@@ -1,0 +1,246 @@
+/* Buttons*/
+.btn{
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 20px;
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        text-align: center;
+}
+
+.btn-primary{background: var(--primary); color: #fff;}
+.btn-primary:hover{background: var(--primary-dark);}
+.btn-success{background: var(--success); color:#fff;}
+.btn-success:hover{filter: brightness(0.95);}
+.btn-danger{background: var(--danger); color:#fff;}
+.btn-outline{
+        background: transparent;
+        border-color: var(--border);
+        color: var(--text);
+}
+.btn-outline:hover{background: var(--bg);}
+.btn-block{ width: 100%;}
+
+/*Cards*/
+.card{
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 22px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border);
+}
+
+.card-title{
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 14px;
+        color: var(--text);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+}
+
+/*Badges*/
+.badge{
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+}
+.badge-present {background:#d1fae5; color: #065f46;}
+.badge-late {background: #fef3c7; color: #92400e;}
+.badge-absent {background: #fee2e2; color: #991b1b;}
+.badge-info {background: #dbeafe; color: #1e40af;}
+
+/*Status dot*/
+.dot{
+        width: 8px; height: 8px; border-radius: 50%;
+        display: inline-block; margin-right: 6px;
+}
+.dot-green{background: var(--success);}
+.dot-amber{ background: var(--warning);}
+.dot-red{background: var(--danger);}
+
+/*Table*/
+.table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table{width: 100%; border-collapse: collapse; font-size: 14px;}
+.table th{
+        text-align: left;
+        padding: 12px;
+        font-size: 12px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border);
+        letter-spacing: 0.5px;
+}
+.table td{
+        padding: 14px 12px;
+        border-bottom: 1px solid var(--border);
+}
+.table tr:last-child td{border-bottom: none;}
+.table tr:hover{background: var(--bg);}
+
+/*stat tiles*/
+.stat-grid{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap:16px;
+}
+.stat{
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px;
+}
+
+.stat-label{
+        font-size: 12px; color: var(--text-muted); 
+        text-transform: uppercase; letter-spacing: .5px;
+}
+.stat-value{
+        font-size: 28px; font-weight: 800; margin-top: 6px;
+}
+
+/* ===== Empty state ===== */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.empty .empty-icon {
+  font-size: 34px;
+  margin-bottom: 10px;
+  opacity: 0.6;
+}
+.empty strong { color: var(--text); display: block; margin-bottom: 4px; }
+
+/* ============================================================
+   RESPONSIVE COMPONENT TWEAKS
+   ============================================================ */
+
+/* Full-width buttons on tiny phones */
+@media (max-width: 480px) {
+  .btn { padding: 12px 18px; font-size: 14px; }
+}
+
+@media (max-width: 639px) {
+  .stat-grid { gap: 10px; }
+  .badge { font-size: 11px; padding: 3px 8px; }
+}
+
+/* ============================================================
+   ADDED: CONTROL STATES, FEEDBACK, DATA DISPLAY
+   ============================================================ */
+
+/* A disabled button must never look clickable */
+.btn:disabled,
+.btn[disabled] {
+  opacity: .55;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+  box-shadow: none;
+}
+.btn:disabled:hover { filter: none; }
+
+/* Visible keyboard focus everywhere (was missing entirely) */
+:where(a, button, select, input, textarea, [tabindex], [role="button"]):focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.sidebar a:focus-visible { outline-color: #fff; }
+
+.btn-sm { padding: 7px 12px; font-size: 13px; }
+.btn-danger:hover { filter: brightness(.95); }
+
+.muted-sm {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Key/value list used by admin panels */
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.list-row:last-child { border-bottom: none; }
+.list-value { color: var(--text-muted); font-size: 13px; white-space: nowrap; }
+
+/* Inline percentage meter (reports) */
+.meter {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.meter span { display: block; height: 100%; background: var(--success); border-radius: 999px; }
+
+.trend-up   { color: #047857; font-weight: 700; font-size: 13px; }
+.trend-down { color: #b91c1c; font-weight: 700; font-size: 13px; }
+
+.avatar-sm { width: 30px; height: 30px; font-size: 11px; flex: 0 0 auto; }
+
+.clickable { cursor: pointer; }
+.clickable:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+
+/* Toast — feedback for prototype actions and async results */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 16px);
+  background: #1e293b;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  z-index: 100;
+  max-width: calc(100% - 32px);
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast-success { background: #065f46; }
+.toast-error   { background: #991b1b; }
+.toast-info    { background: #1e293b; }
+
+@media (max-width: 639px) {
+  .toast { bottom: 78px; } /* clear the bottom nav */
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .scanner-ring::after { animation: none; }
+}

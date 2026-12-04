@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Create, edit and remove accounts, and register biometric templates." />
+  <title>Users — Attendify</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body data-role="ADMIN" data-page="admin-users" data-root="../">
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.2 12 4l10 5.2-10 5.2-10-5.2z"/><path d="M6 11.4V17c0 1.6 2.7 2.9 6 2.9s6-1.3 6-2.9v-5.6"/></svg></span> Attendify</div>
+    <nav>
+      <a href="dashboard.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6"/><path d="M5.5 9.6V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.6"/><path d="M9.8 21v-6h4.4v6"/></svg><span>Dashboard</span></a>
+      <a href="users.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.2" cy="8" r="3.4"/><path d="M3 20c0-3.4 2.8-5.2 6.2-5.2S15.4 16.6 15.4 20"/><path d="M16.2 5.6a3.2 3.2 0 0 1 0 6"/><path d="M17.6 14.5c2 .6 3.4 2.3 3.4 5.5"/></svg><span>Users</span></a>
+      <a href="geofence.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Geofences</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <span id="sidebar-user-name">Guest</span><br />
+      <a href="#" data-logout><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5"/><path d="M15 8l4 4-4 4M19 12H9"/></svg><span>Sign out</span></a>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <button class="menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <h1>Users</h1>
+      </div>
+      <div class="user">
+        <span id="topbar-user-name">Guest</span>
+        <span class="badge badge-info" id="topbar-user-role"></span>
+        <div class="avatar" id="topbar-user-initials" aria-hidden="true">–</div>
+      </div>
+    </header>
+
+    <div class="page page-grid">
+      <div class="card">
+        <div class="toolbar">
+          <input class="input search" id="user-search" type="search" placeholder="Search by name or ID" aria-label="Search users" />
+          <button class="btn btn-sm btn-primary" data-role-filter="ALL" aria-pressed="true">All</button>
+          <button class="btn btn-sm btn-outline" data-role-filter="STUDENT" aria-pressed="false">Students</button>
+          <button class="btn btn-sm btn-outline" data-role-filter="LECTURER" aria-pressed="false">Lecturers</button>
+          <button class="btn btn-sm btn-outline" data-role-filter="ADMIN" aria-pressed="false">Admins</button>
+        <button class="btn btn-sm btn-outline" data-role-filter="PENDING" aria-pressed="false">Pending</button>
+          <span class="spacer"></span>
+          <span class="muted-sm" id="user-count">–</span>
+          <button class="btn btn-primary" id="add-user-btn">Add account</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-scroll">
+          <table class="table">
+            <thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Status</th><th>Biometric</th><th>Actions</th></tr></thead>
+            <tbody id="users-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <dialog class="modal" id="user-dialog" aria-labelledby="user-dialog-title">
+        <div class="modal-head">
+          <h2 id="user-dialog-title">Add account</h2>
+          <button class="icon-btn" type="button" id="user-close" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+          <form id="user-form" onsubmit="return false;">
+            <div class="form-grid">
+              <div class="field">
+                <label for="u-id">Account ID <span class="req">*</span></label>
+                <input class="input" id="u-id" placeholder="STU005" autocomplete="off" />
+                <p class="hint">Used to sign in instead of an email.</p>
+              </div>
+              <div class="field">
+                <label for="u-role">Role <span class="req">*</span></label>
+                <select class="select" id="u-role">
+                  <option value="STUDENT">Student</option>
+                  <option value="LECTURER">Lecturer</option>
+                  <option value="ADMIN">Administrator</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="u-name">Full name <span class="req">*</span></label>
+              <input class="input" id="u-name" placeholder="Aisyah binti Rahman" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="u-password">Password</label>
+              <input class="input" id="u-password" type="password" placeholder="1234" autocomplete="new-password" />
+              <p class="hint">Leave blank to use the default password <strong>1234</strong>.</p>
+            </div>
+            <div class="field" id="u-fingerprint-row" hidden>
+              <label>Biometric template</label>
+              <div class="list-row" style="padding-top:0;">
+                <span id="u-fingerprint" class="muted-sm">Not registered</span>
+                <button class="btn btn-outline btn-sm" type="button" id="u-register-fingerprint">Register fingerprint</button>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-outline" type="button" id="user-cancel">Cancel</button>
+          <button class="btn btn-primary" type="button" id="user-save">Save account</button>
+        </div>
+      </dialog>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav" aria-label="Primary">
+  <ul>
+    <li><a href="dashboard.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6"/><path d="M5.5 9.6V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.6"/><path d="M9.8 21v-6h4.4v6"/></svg><span>Home</span></a></li>
+    <li><a href="users.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.2" cy="8" r="3.4"/><path d="M3 20c0-3.4 2.8-5.2 6.2-5.2S15.4 16.6 15.4 20"/><path d="M16.2 5.6a3.2 3.2 0 0 1 0 6"/><path d="M17.6 14.5c2 .6 3.4 2.3 3.4 5.5"/></svg><span>Users</span></a></li>
+    <li><a href="geofence.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Rooms</span></a></li>
+  </ul>
+</nav>
+
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/pages.js"></script>
+
+      <dialog class="modal" id="confirm-dialog" aria-labelledby="confirm-title">
+        <div class="modal-head">
+          <h2 id="confirm-title">Are you sure?</h2>
+          <button class="icon-btn" type="button" data-confirm="no" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+          <p id="confirm-text" class="hint"></p>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-outline" type="button" data-confirm="no">Cancel</button>
+          <button class="btn btn-danger" type="button" data-confirm="yes">Confirm</button>
+        </div>
+      </dialog></body>
+</html>

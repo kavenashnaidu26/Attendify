@@ -1,0 +1,41 @@
+# Spring Boot and Maven
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Compiled files
+*.class
+*.jar
+*.war
+
+# Local databases
+**/data/
+*.mv.db
+*.trace.db
+*.lock.db
+
+# Spring Tool Suite
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# IntelliJ IDEA
+.idea
+*.iws
+*.iml
+*.ipr
+
+# NetBeans
+/nbproject/private/
+
+# Logs and temporary files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
