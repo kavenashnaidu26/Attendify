@@ -10,4 +10,4 @@ RUN ./mvnw clean package -DskipTests
 
 EXPOSE 8081
 
-CMD ["sh", "-c", "java -jar target/*.jar --server.port=8081"]
+CMD ["sh", "-c", "java -jar target/*.jar --server.port=${PORT:-8081}"]
