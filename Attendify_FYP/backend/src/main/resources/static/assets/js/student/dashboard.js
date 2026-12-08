@@ -6,8 +6,10 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+    // Get today's weekday using Malaysia time
     const today = new Date().toLocaleDateString("en-US", {
-        weekday: "long"
+        weekday: "long",
+        timeZone: "Asia/Kuala_Lumpur"
     });
 
     const todayClasses = timetableData.filter(function (classItem) {
@@ -26,14 +28,19 @@ document.addEventListener("DOMContentLoaded", function () {
     tableBody.innerHTML = "";
 
     todayClasses.forEach(function (classItem) {
-        const start = new Date("2000-01-01T" + classItem.startTime);
-        const end = new Date("2000-01-01T" + classItem.endTime);
 
-        const formatTime = function (date) {
-            return date.toLocaleTimeString("en-US", {
-                hour: "numeric",
-                minute: "2-digit"
-            });
+        // Display timetable times directly without browser timezone conversion
+        const formatTime = function (time) {
+            const parts = String(time || "00:00").split(":");
+            let hour = Number(parts[0]);
+            const minute = parts[1] || "00";
+
+            const period = hour >= 12 ? "PM" : "AM";
+
+            hour = hour % 12;
+            hour = hour === 0 ? 12 : hour;
+
+            return hour + ":" + minute + " " + period;
         };
 
         const row = document.createElement("tr");
@@ -44,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 ${classItem.subjectCode}
             </td>
             <td>${classItem.classroom}</td>
-            <td>${formatTime(start)} - ${formatTime(end)}</td>
+            <td>${formatTime(classItem.startTime)} - ${formatTime(classItem.endTime)}</td>
             <td>Scheduled</td>
         `;
 

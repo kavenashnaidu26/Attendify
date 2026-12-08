@@ -2,6 +2,7 @@
 package com.attendify.backend.controller;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -284,7 +285,7 @@ public class AttendanceController {
         double roundedDistance =
                 Math.round(distance * 10.0) / 10.0;
 
-        // Create attendance record.
+        // Create attendance record using Malaysia local time.
         AttendanceRecord record = new AttendanceRecord(
                 studentId,
                 user.getName(),
@@ -295,7 +296,7 @@ public class AttendanceController {
                 roundedDistance,
                 studentLat,
                 studentLon,
-                LocalDateTime.now());
+                LocalDateTime.now(ZoneId.of("Asia/Kuala_Lumpur")));
 
         record.setSessionId(session.getId());
 

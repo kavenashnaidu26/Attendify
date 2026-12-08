@@ -2,6 +2,7 @@
 package com.attendify.backend.models;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -15,6 +16,9 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "attendance_sessions")
 public class AttendanceSession {
+
+    private static final ZoneId MALAYSIA_ZONE =
+            ZoneId.of("Asia/Kuala_Lumpur");
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -50,7 +54,7 @@ public class AttendanceSession {
         this.longitude = longitude;
         this.allowedRadius = 50.0;
         this.status = "ACTIVE";
-        this.startTime = LocalDateTime.now();
+        this.startTime = LocalDateTime.now(MALAYSIA_ZONE);
     }
 
     public AttendanceSession(String lecturerId, double latitude, double longitude, double allowedRadius) {
@@ -59,7 +63,7 @@ public class AttendanceSession {
         this.longitude = longitude;
         this.allowedRadius = allowedRadius;
         this.status = "ACTIVE";
-        this.startTime = LocalDateTime.now();
+        this.startTime = LocalDateTime.now(MALAYSIA_ZONE);
     }
 
     public Long getId() {
@@ -91,8 +95,8 @@ public class AttendanceSession {
     }
 
     public void setAllowedRadius(double allowedRadius) {
-    this.allowedRadius = allowedRadius;
-    }   
+        this.allowedRadius = allowedRadius;
+    }
 
     public String getStatus() {
         return status;

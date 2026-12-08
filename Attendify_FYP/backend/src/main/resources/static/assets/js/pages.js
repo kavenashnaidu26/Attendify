@@ -1,3 +1,4 @@
+
 /* ============================================================
    Page controllers.
    One function per screen, chosen by <body data-page="...">.
@@ -8,6 +9,7 @@ window.Pages = (function () {
   'use strict';
 
   var user = window.currentUser;
+  var MALAYSIA_TIMEZONE = 'Asia/Kuala_Lumpur';
 
   /* ---------------- shared helpers ---------------- */
 
@@ -16,7 +18,10 @@ window.Pages = (function () {
   }
 
   function todayName() {
-    return new Date().toLocaleDateString('en-US', { weekday: 'long' });
+    return new Date().toLocaleDateString('en-US', {
+      weekday: 'long',
+      timeZone: MALAYSIA_TIMEZONE
+    });
   }
 
   function classesToday() {
@@ -29,7 +34,11 @@ window.Pages = (function () {
       var parts = String(t || '').split(':');
       var d = new Date();
       d.setHours(Number(parts[0] || 0), Number(parts[1] || 0), 0, 0);
-      return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      return d.toLocaleTimeString('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: MALAYSIA_TIMEZONE
+      });
     }
     return f(start) + ' – ' + f(end);
   }
@@ -75,7 +84,11 @@ window.Pages = (function () {
     var today = classesToday();
 
     setText('today-date', new Date().toLocaleDateString('en-GB', {
-      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: MALAYSIA_TIMEZONE
     }));
     setText('today-count', today.length);
 
@@ -198,8 +211,12 @@ window.Pages = (function () {
     });
 
     var now = new Date();
+    var malaysiaDate = new Date(now.toLocaleString('en-US', {
+      timeZone: MALAYSIA_TIMEZONE
+    }));
+
     var todayName = todayNameOf(now);
-    var nowMinutes = now.getHours() * 60 + now.getMinutes();
+    var nowMinutes = malaysiaDate.getHours() * 60 + malaysiaDate.getMinutes();
 
     body.innerHTML = slots.map(function (slot, row) {
       var cells = days.map(function (day, col) {
@@ -224,7 +241,10 @@ window.Pages = (function () {
   }
 
   function todayNameOf(date) {
-    return date.toLocaleDateString('en-US', { weekday: 'long' });
+    return date.toLocaleDateString('en-US', {
+      weekday: 'long',
+      timeZone: MALAYSIA_TIMEZONE
+    });
   }
 
   /* ---------------- lecturer dashboard ---------------- */

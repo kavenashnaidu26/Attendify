@@ -1,3 +1,4 @@
+
 package com.attendify.backend;
 
 import com.attendify.backend.models.AttendanceRecord;
@@ -17,6 +18,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.ZoneId;
 
 @SpringBootApplication
 @EnableScheduling
@@ -51,23 +53,28 @@ public class BackendApplication {
                    the lecturer report are meaningful on a fresh database. */
                 attendanceRecordRepository.save(new AttendanceRecord(
                         "STU001", "Lee Zheng Shen", "LAB-2-01", "PRESENT", "FINGERPRINT",
-                        "FP-STU001-VERIFIED", 1.8, 5.253010, 100.435010, LocalDateTime.now().minusDays(1).withHour(9).withMinute(4)
+                        "FP-STU001-VERIFIED", 1.8, 5.253010, 100.435010,
+                        LocalDateTime.now(ZoneId.of("Asia/Kuala_Lumpur")).minusDays(1).withHour(9).withMinute(4)
                 ));
                 attendanceRecordRepository.save(new AttendanceRecord(
                         "STU001", "Lee Zheng Shen", "DK-1", "PRESENT", "FACE_ID",
-                        "FACE-STU001-VERIFIED", 2.4, 5.253260, 100.435320, LocalDateTime.now().minusDays(3).withHour(11).withMinute(12)
+                        "FACE-STU001-VERIFIED", 2.4, 5.253260, 100.435320,
+                        LocalDateTime.now(ZoneId.of("Asia/Kuala_Lumpur")).minusDays(3).withHour(11).withMinute(12)
                 ));
                 attendanceRecordRepository.save(new AttendanceRecord(
                         "STU001", "Lee Zheng Shen", "LAB-2-01", "LATE", "FINGERPRINT",
-                        "FP-STU001-VERIFIED", 3.1, 5.253040, 100.435040, LocalDateTime.now().minusDays(8).withHour(14).withMinute(28)
+                        "FP-STU001-VERIFIED", 3.1, 5.253040, 100.435040,
+                        LocalDateTime.now(ZoneId.of("Asia/Kuala_Lumpur")).minusDays(8).withHour(14).withMinute(28)
                 ));
                 attendanceRecordRepository.save(new AttendanceRecord(
                         "STU001", "Lee Zheng Shen", "LAB-2-01", "PRESENT", "FINGERPRINT",
-                        "FP-STU001-VERIFIED", 1.2, 5.253008, 100.435004, LocalDateTime.now().minusDays(15).withHour(8).withMinute(3)
+                        "FP-STU001-VERIFIED", 1.2, 5.253008, 100.435004,
+                        LocalDateTime.now(ZoneId.of("Asia/Kuala_Lumpur")).minusDays(15).withHour(8).withMinute(3)
                 ));
                 attendanceRecordRepository.save(new AttendanceRecord(
                         "STU002", "Aisyah Ahmad", "LAB-2-01", "PRESENT", "FACE_ID",
-                        "FACE-STU002-VERIFIED", 2.0, 5.253020, 100.435020, LocalDateTime.now().minusDays(1).withHour(9).withMinute(7)
+                        "FACE-STU002-VERIFIED", 2.0, 5.253020, 100.435020,
+                        LocalDateTime.now(ZoneId.of("Asia/Kuala_Lumpur")).minusDays(1).withHour(9).withMinute(7)
                 ));
             }
 

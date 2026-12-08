@@ -2,6 +2,7 @@
 package com.attendify.backend.controller;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Map;
 import java.util.Optional;
 
@@ -18,6 +19,9 @@ import com.attendify.backend.repositories.ClassroomRepository;
 @RequestMapping("/api/sessions")
 @CrossOrigin(origins = "*")
 public class AttendanceSessionController {
+
+    private static final ZoneId MALAYSIA_ZONE =
+            ZoneId.of("Asia/Kuala_Lumpur");
 
     private final AttendanceSessionRepository sessionRepository;
     private final ClassroomRepository classroomRepository;
@@ -126,7 +130,7 @@ public class AttendanceSessionController {
         return ResponseEntity.ok(Map.of("message", "Session resumed."));
     }
 
-    // End session
+    // End session using Malaysia local time
     @PostMapping("/{id}/end")
     public ResponseEntity<?> endSession(@PathVariable Long id) {
 
@@ -138,7 +142,7 @@ public class AttendanceSessionController {
 
         AttendanceSession session = result.get();
         session.setStatus("ENDED");
-        session.setEndTime(LocalDateTime.now());
+        session.setEndTime(LocalDateTime.now(MALAYSIA_ZONE));
         sessionRepository.save(session);
 
         return ResponseEntity.ok(Map.of("message", "Session ended."));
